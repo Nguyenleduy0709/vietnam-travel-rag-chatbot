@@ -1,0 +1,5 @@
+method,top_k,recall@k,mrr,n_samples
+Embedding@k=1,1,0.8,0.8,30
+Embedding@k=3,3,0.8667,0.8222,30
+Embedding@k=5,5,0.9,0.8289,30
+Embedding@k=10,10,0.9333,0.8326,30

@@ -1,0 +1,5 @@
+method,top_k,recall@k,mrr,n_samples
+TF-IDF (verbatim query),5,1.0,0.9867,50
+Embedding (verbatim query),5,0.98,0.94,50
+TF-IDF (paraphrased query),5,0.8333,0.8067,30
+Embedding (paraphrased query),5,0.9,0.8289,30

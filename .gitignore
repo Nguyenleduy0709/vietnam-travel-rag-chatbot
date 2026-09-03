@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data (too large / not meant for git; document download source in README instead)
+data/
+*.csv
+!retriever_comparison_fixed.csv
+!ablation_topk.csv
+
+# Model caches
+models/
+*.gguf
+*.bin
+.cache/
+.ollama/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Gradio
+gradio_cached_examples/
+flagged/
