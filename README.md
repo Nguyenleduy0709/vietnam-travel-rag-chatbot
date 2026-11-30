@@ -2,7 +2,7 @@
 
 A Retrieval-Augmented Generation (RAG) chatbot that plans Vietnam travel itineraries, built and evaluated on Kaggle using a local LLM (Qwen2 via Ollama), dense retrieval (Sentence-Transformers + FAISS), and Gradio for the UI.
 
-How well does retrieval work when travelers phrase a question differently from the source? On 30 LLM-generated paraphrases, dense retrieval returned the correct document title in the top five for **27 of 30 queries**, compared with **25 of 30** for TF-IDF. On the 50 verbatim queries, TF-IDF retrieved the correct title in all 50 cases.
+Kaggle benchmark results show that hybrid retrieval found the expected source title in the top five for **27 of 30 model-generated paraphrases**, compared with **26 of 30** for each baseline. See the [hybrid retrieval benchmark](#hybrid-retrieval-benchmark-on-kaggle) for the full comparison.
 
 [Run the notebook](travel-ai.ipynb) · [Retriever comparison (CSV)](retriever_comparison_fixed.csv) · [Top-k ablation (CSV)](ablation_topk.csv)
 
@@ -78,6 +78,25 @@ Run the install commands from the repository root. In [the notebook](travel-ai.i
 ---
 
 ## Experimental Results
+
+### Hybrid retrieval benchmark on Kaggle
+
+[Benchmark notebook](travel_rrf_benchmark.ipynb) · [Kaggle run metrics](hybrid_retrieval_metrics.csv)
+
+The notebook combines the top 20 TF-IDF and dense chunk candidates with Reciprocal Rank Fusion. It evaluates all three retrievers on the same 50 verbatim queries and 30 Qwen-generated paraphrases. A hit means that an expected document title appears among the top five retrieved chunks.
+
+| Query set | Method | Hits at 5 | Recall@5 | MRR@5 |
+|---|---|---:|---:|---:|
+| Verbatim | TF-IDF | 50/50 | 1.0000 | 0.9840 |
+| Verbatim | Dense | 48/50 | 0.9600 | 0.8933 |
+| Verbatim | Hybrid RRF | 50/50 | 1.0000 | 0.9733 |
+| Generated paraphrases | TF-IDF | 26/30 | 0.8667 | 0.7956 |
+| Generated paraphrases | Dense | 26/30 | 0.8667 | 0.8178 |
+| Generated paraphrases | Hybrid RRF | 27/30 | 0.9000 | 0.8344 |
+
+Hybrid added one hit over each baseline on the generated paraphrases. TF-IDF had the highest MRR@5 for verbatim queries. These figures describe one title-level retrieval run, and answer quality needs a separate evaluation. The earlier comparison below used a different set of generated questions.
+
+### Earlier dense retrieval experiment
 
 Retrieval quality was evaluated on two auto-generated query sets (50 and 30 samples respectively, matched at the **document-title level** to avoid false negatives from chunking):
 
