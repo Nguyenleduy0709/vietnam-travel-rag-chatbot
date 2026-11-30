@@ -1,0 +1,7 @@
+group,method,n,hits,recall_at_5,mrr_at_5
+verbatim,tfidf,50,50,1.0,0.984
+verbatim,dense,50,48,0.96,0.8933
+verbatim,hybrid_rrf,50,50,1.0,0.9733
+generated_paraphrase,tfidf,30,26,0.8667,0.7956
+generated_paraphrase,dense,30,26,0.8667,0.8178
+generated_paraphrase,hybrid_rrf,30,27,0.9,0.8344
